@@ -1,4 +1,4 @@
-# CREST/xTB Apptainer Workflow Notes
+# CREST/xTB for Conformer Ensemble Calculations
 
 This directory is intended to hold a small CREST/xTB workflow built around an Apptainer image named `conftainer.sif`. The basic idea is:
 
