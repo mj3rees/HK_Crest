@@ -1,0 +1,11 @@
+name: crest-analysis
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - matplotlib>=3.7
+  - pip
+  - rdkit
+  - numpy
+  - pandas
