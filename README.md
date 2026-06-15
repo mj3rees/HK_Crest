@@ -1,4 +1,4 @@
-# CREST/xTB Apptainer Workflow Notes
+# CREST/xTB for Conformer Ensemble Calculations
 
 This directory is intended to hold a small CREST/xTB workflow built around an Apptainer image named `conftainer.sif`. The basic idea is:
 
@@ -66,22 +66,10 @@ Important points:
 - For flexible molecules, make sure the initial structure has the intended protonation state and stereochemistry. You can also perform protonation site calculations with Crest if you are unsure.
 - If the molecule has multiple disconnected fragments, check whether that is intended. CREST can sample complexes, but loose fragments may cause innacurate results.
 
-Common ways to make an XYZ file:
-
-I have included a simple smiles to xyz file generator 
-
-### Open Babel
-
-From an SDF or MOL file (likely from gaussview):
+### I have included a simple smiles to xyz file generator smiles_to_xyz.py, use it with:
 
 ```bash
-apptainer exec conftainer.sif obabel input.sdf -O struc.xyz --gen3d
-```
-
-From a SMILES string:
-
-```bash
-apptainer exec conftainer.sif obabel -:"CCO" -O ethanol.xyz --gen3d
+python scripts/smiles_to_xyz.py "CCO" ethanol.xyz
 ```
 
 Check the result in a viewer before using it. Do not assume a generated 3D structure has the protonation state, tautomer, or stereochemistry you wanted. There are a number of free websites that generate .xyz files from SMILES codes as well. Simply look up: "SMILES to .xyz"
