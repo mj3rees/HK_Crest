@@ -15,7 +15,7 @@ set -euo pipefail
 # IMPORTANT: Set input .xyz file path
 # -----------------------------------------------------------------------
 
-INPUT=~/Crest_HK/molecule.xyz
+INPUT=~/HK_Crest/molecule.xyz
 
 CONTAINER=~/conftainer.sif
 

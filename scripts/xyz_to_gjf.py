@@ -80,13 +80,13 @@ def write_gjf(
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Convert XYZ or CREST multi-XYZ files to Gaussian .gjf files.")
+    parser = argparse.ArgumentParser(description="Convert XYZ or CREST multi-XYZ files to Gaussian .com files.")
     parser.add_argument("xyz", help="Input XYZ or multi-XYZ file.")
     parser.add_argument("--charge", type=int, default=0, help="Gaussian charge. Default: 0")
     parser.add_argument("--multiplicity", type=int, default=1, help="Gaussian spin multiplicity. Default: 1")
-    parser.add_argument("--multi", action="store_true", help="Treat input as multi-XYZ and write one .gjf per frame.")
-    parser.add_argument("--outdir", default="gjf_files", help="Output directory for --multi mode. Default: gjf_files")
-    parser.add_argument("--output", default=None, help="Output .gjf file for single-structure mode.")
+    parser.add_argument("--multi", action="store_true", help="Treat input as multi-XYZ and write one .com per frame.")
+    parser.add_argument("--outdir", default="g16_files", help="Output directory for --multi mode. Default: g16_files")
+    parser.add_argument("--output", default=None, help="Output .com file for single-structure mode.")
     parser.add_argument("--route", default="HF/3-21G", help="Gaussian route line without leading #. Default: HF/3-21G")
     parser.add_argument("--nproc", type=int, default=4, help="Optional nprocshared value.")
     parser.add_argument("--mem", default=None, help="Optional Gaussian memory, e.g. 8GB.")
@@ -101,7 +101,7 @@ def main():
         outdir = Path(args.outdir)
         outdir.mkdir(parents=True, exist_ok=True)
         for i, (_, comment, atoms) in enumerate(frames, start=1):
-            output = outdir / f"{xyz_path.stem}_{i:03d}.gjf"
+            output = outdir / f"{xyz_path.stem}_{i:03d}.com"
             title = comment if comment else f"{xyz_path.stem} conformer {i}"
             write_gjf(output, atoms, title, args.charge, args.multiplicity, args.route, args.nproc, args.mem)
         print(f"Wrote {len(frames)} Gaussian input files to {outdir}")
@@ -109,7 +109,7 @@ def main():
         if len(frames) > 1:
             print("WARNING: input contains multiple XYZ frames; writing only the first. Use --multi to write all frames.")
         _, comment, atoms = frames[0]
-        output = Path(args.output) if args.output else xyz_path.with_suffix(".gjf")
+        output = Path(args.output) if args.output else xyz_path.with_suffix(".com")
         title = comment if comment else xyz_path.stem
         write_gjf(output, atoms, title, args.charge, args.multiplicity, args.route, args.nproc, args.mem)
         print(f"Wrote {output}")

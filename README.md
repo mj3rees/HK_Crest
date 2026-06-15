@@ -173,7 +173,7 @@ conda activate crest-analysis        # Every time you login
 Run the data processing script after the CREST job finishes:
 
 ```bash
-python analyze_crest.py .
+python analyze_crest.py /path/to/outdir
 ```
 
 This writes results to `crest_analysis/` or the specified --outdir when running the command:

@@ -7,5 +7,3 @@ dependencies:
   - matplotlib>=3.7
   - pip
   - rdkit
-  - numpy
-  - pandas
