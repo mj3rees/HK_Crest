@@ -15,7 +15,7 @@ set -euo pipefail
 # IMPORTANT: Set input .xyz file path
 # -----------------------------------------------------------------------
 
-INPUT=~/HK_Crest/molecule.xyz
+INPUT=~/conf_data/154new.xyz
 
 CONTAINER=~/conftainer.sif
 
@@ -26,17 +26,17 @@ cd ~/"$(basename "$INPUT" .xyz)"
 # IMPORTANT: Set charge and unpaired electrons
 # -----------------------------------------------------------------------
 
-CHARGE=0
+CHARGE=1
 UHF=0
 
 # -----------------------------------------------------------------------
 # IMPORTANT: Set solvation and any other additional keywords you'd like
 # -----------------------------------------------------------------------
 
-CREST_LEVEL="--gfn2 --gbsa h2o"
+CREST_LEVEL="--msreact --msnshifts 5000 --msnshifts2 50 --msmolbar --msiso --T 28"
 
 # Keep the same as crest level
-XTB_LEVEL="--gfn2 --gbsa h2o"
+XTB_LEVEL="--gfn2"
 
 # -----------------------------------------------------------------------
 # Don't edit below this line
