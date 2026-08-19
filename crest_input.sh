@@ -15,7 +15,7 @@ set -euo pipefail
 # IMPORTANT: Set input .xyz file path
 # -----------------------------------------------------------------------
 
-INPUT=~/conf_data/154new.xyz
+INPUT=~/structure.xyz
 
 CONTAINER=~/conftainer.sif
 
@@ -33,7 +33,7 @@ UHF=0
 # IMPORTANT: Set solvation and any other additional keywords you'd like
 # -----------------------------------------------------------------------
 
-CREST_LEVEL="--msreact --msnshifts 5000 --msnshifts2 50 --msmolbar --msiso --T 28"
+CREST_LEVEL="--gfn2"
 
 # Keep the same as crest level
 XTB_LEVEL="--gfn2"
@@ -94,7 +94,9 @@ apptainer exec \
     --bind "${PWD}:${PWD}" \
     --pwd "${PWD}" \
     "${CONTAINER}" \
-    crest "$(basename "$INPUT" .xyz)"_optimized.xyz ${CREST_LEVEL} -T "${NTHREADS}" \
+    crest "$(basename "$INPUT" .xyz)"_optimized.xyz ${CREST_LEVEL} \
+    --chrg "${CHARGE}" --uhf "${UHF}" \
+    -T "${NTHREADS}" \
     > "$(basename "$INPUT" .xyz)"_crest.out
 
 echo "CREST run finished."
